@@ -15,9 +15,12 @@ public partial class SortingController : Control
 			swapped = false;
 			for (int j = 0; j < n - i - 1; j++)
 			{
-				HighlightBars([j, j + 1], _barCompareColor);
+				int[] comparands = [j, j + 1];
+				float compareDur = UpgradeManager.Instance.GetBarCompareDuration();
 
-				await ToSignal(GetTree().CreateTimer(_barCompareDuration), Timer.SignalName.Timeout);
+				HighlightBars(comparands, _barCompareColor, compareDur * 0.05f);
+
+				await ToSignal(GetTree().CreateTimer(compareDur), Timer.SignalName.Timeout);
 
 				if (_bars[j].GetHeight() > _bars[j + 1].GetHeight())
 				{
@@ -25,7 +28,7 @@ public partial class SortingController : Control
 					swapped = true;
 				}
 				else
-					ResetColors([j, j + 1]);
+					ResetColors(comparands, compareDur * 0.05f);
 			}
 			
 			if (swapped == false)

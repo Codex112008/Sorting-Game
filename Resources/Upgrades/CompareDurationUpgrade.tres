@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="UpgradeResource" format=3 uid="uid://ddvgd16s3d8lr"]
+
+[ext_resource type="Script" uid="uid://bgreolhlp4jhm" path="res://Scripts/UpgradeResource.cs" id="1_hbgnm"]
+
+[resource]
+script = ExtResource("1_hbgnm")
+_displayName = "Compare Duration"
+_toastStr = "testy"
+metadata/_custom_type_script = "uid://bgreolhlp4jhm"

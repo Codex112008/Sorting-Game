@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="UpgradeResource" format=3 uid="uid://r71b0i655dbs"]
+
+[ext_resource type="Script" uid="uid://bgreolhlp4jhm" path="res://Scripts/UpgradeResource.cs" id="1_2vn7q"]
+
+[resource]
+script = ExtResource("1_2vn7q")
+_displayName = "Combo Decay Rate"
+metadata/_custom_type_script = "uid://bgreolhlp4jhm"

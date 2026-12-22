@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="UpgradeResource" format=3 uid="uid://cg2h00jdnjtgd"]
+
+[ext_resource type="Script" uid="uid://bgreolhlp4jhm" path="res://Scripts/UpgradeResource.cs" id="1_m0ijn"]
+
+[resource]
+script = ExtResource("1_m0ijn")
+_displayName = "Combo Per Click"
+_toastStr = "testy"
+metadata/_custom_type_script = "uid://bgreolhlp4jhm"

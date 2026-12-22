@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ci8lhf7ep0qsf"]
+
+[ext_resource type="Script" uid="uid://gsxr6ghw5j4a" path="res://Scripts/MultButton.cs" id="1_ulh5p"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hwpr1"]
+size = Vector2(40, 40)
+
+[node name="MultButton" type="TextureButton" unique_id=425148407]
+texture_normal = SubResource("PlaceholderTexture2D_hwpr1")
+script = ExtResource("1_ulh5p")
+
+[node name="DecrementChargeTimer" type="Timer" parent="." unique_id=1088999965]

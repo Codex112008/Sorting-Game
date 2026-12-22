@@ -10,6 +10,7 @@ public partial class SortingController : Control
 		private float _xPos = xPos;
 		private Color _currentColor = color;
 		private Tween _activeTween = null;
+		private Tween _colorTween = null;
 
         public float GetHeight()
 		{
@@ -26,9 +27,13 @@ public partial class SortingController : Control
 			return _currentColor;
 		}
 
-		public void SetCurrentColor(Color newColor)
+		public void TweenColor(Node tweenParent, Color finalColor, float duration)
 		{
-			_currentColor = newColor;
+			if (_colorTween != null && _colorTween.IsValid())
+				_colorTween.Kill();
+
+			_colorTween = tweenParent.CreateTween();
+			_colorTween.TweenProperty(this, nameof(_currentColor), finalColor, duration);
 		}
 
 		public void TweenXPos(Node tweenParent, float finalXPos, float duration)
@@ -61,10 +66,8 @@ public partial class SortingController : Control
 	[Export] private Color _barCompareColor = Colors.Green;
 	[Export] private Color _barSwapColor = Colors.Red;
 	[Export] private Color _barSortedColor = Colors.Green;
-	[Export] private float _barCompareDuration = 0.1f;
-	[Export] private float _barSwapDuration = 0.1f;
-	[Export] private float _barManualSwapDuration = 1f;
 	[Export] private float _barSortedDuration = 0.03f;
+	[Export] private float _shuffleDuration = 0.1f;
 	[Export] private int _initialBarCount = 3;
 	[Export] private float _maxSeparator = 4f;
 	[Export] private float _separatorPercentage = 0.15f;
@@ -86,25 +89,31 @@ public partial class SortingController : Control
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		if (_autoActive)
-			QueueRedraw();
-		else if (GetHoveredBarIndex() is int idx && idx != -1)
+		QueueRedraw();
+		
+		if (!_autoActive)
 		{
-			if (_lastHoveredIdx != idx)
+			if (GetHoveredBarIndex() is int idx && idx != -1)
 			{
+				if (_lastHoveredIdx != idx)
+				{
+					if (!_selectedIdxs.Contains(_lastHoveredIdx))
+						ResetColor(_lastHoveredIdx, 0.1f);
+					_lastHoveredIdx = idx;
+				}
+
 				if (!_selectedIdxs.Contains(_lastHoveredIdx))
-					ResetColor(_lastHoveredIdx);
-				_lastHoveredIdx = idx;
+					HighlightBar(idx, _barCompareColor, 0.1f);
 			}
-
-			if (!_selectedIdxs.Contains(_lastHoveredIdx))
-				HighlightBar(idx, _barCompareColor);
+			else if (!new Rect2(Vector2.Zero, Size).HasPoint(GetLocalMousePosition()))
+			{
+				ResetColor(_lastHoveredIdx, 0.1f);
+			}
 		}
 
-		if (!new Rect2(Vector2.Zero, Size).HasPoint(GetLocalMousePosition()))
-		{
-			ResetColor(_lastHoveredIdx);
-		}
+
+		if (Input.IsActionJustPressed("ui_accept"))
+			BubbleSort();
 	}
 
     public override async void _GuiInput(InputEvent @event)
@@ -117,12 +126,12 @@ public partial class SortingController : Control
 			if (mouseButtonEvent.ButtonIndex == MouseButton.Left && !_selectedIdxs.Contains(_lastHoveredIdx))
 			{
 				_selectedIdxs.Add(_lastHoveredIdx);
-				HighlightBar(_lastHoveredIdx, _barSwapColor);
+				HighlightBar(_lastHoveredIdx, _barSwapColor, 0.01f);
 
 				if (_selectedIdxs.Count == 2)
 				{
 					_autoActive = true;
-					await SwapBars(_selectedIdxs[0], _selectedIdxs[1], true);
+					await SwapBars(_selectedIdxs[0], _selectedIdxs[1], UpgradeManager.Instance.GetBarManualSwapDuration());
 					_selectedIdxs.Clear();
 					_autoActive = false;
 				}
@@ -130,7 +139,7 @@ public partial class SortingController : Control
 			else if (mouseButtonEvent.ButtonIndex == MouseButton.Right && _selectedIdxs.Contains(_lastHoveredIdx))
 			{
 				_selectedIdxs.Remove(_lastHoveredIdx);
-				ResetColor(_lastHoveredIdx);
+				ResetColor(_lastHoveredIdx, 0.01f);
 			}
 		}
     }
@@ -183,48 +192,30 @@ public partial class SortingController : Control
 		return -1;
 	}
 
-	private void HighlightBars(int[] idxs, Color color)
+	private void HighlightBars(int[] idxs, Color color, float duration)
 	{
 		foreach (int idx in idxs)
-			_bars[idx].SetCurrentColor(color);
+			_bars[idx].TweenColor(this, color, duration);
 		QueueRedraw();
 	}
 
-	private void HighlightBar(int idx, Color color)
+	private void HighlightBar(int idx, Color color, float duration)
 	{
-		_bars[idx].SetCurrentColor(color);
+		_bars[idx].TweenColor(this, color, duration);
 		QueueRedraw();
 	}
 
-	private void ResetColors(int[] idxs)
+	private void ResetColors(int[] idxs, float duration)
 	{
-		HighlightBars(idxs, _barDefaultColor);
+		HighlightBars(idxs, _barDefaultColor, duration);
 	}
 
-	private void ResetColor(int idx)
+	private void ResetColor(int idx, float duration)
 	{
-		HighlightBar(idx, _barDefaultColor);
+		HighlightBar(idx, _barDefaultColor, duration);
 	}
 
-	private async void ShuffleBars()
-	{
-		if (_autoActive || _bars.Count <= 0)
-			return;
-
-		_autoActive = true;
-		while (IsSorted())
-		{
-			for (int i = _bars.Count - 1; i > 0; i--)
-			{
-				int j = _rand.RandiRange(0, i);
-				await SwapBars(i, j);
-			}
-		}
-		_autoActive = false;
-		QueueRedraw();
-	}
-
-	private async Task SwapBars(int idx1, int idx2, bool manual = false)
+	private async Task SwapBars(int idx1, int idx2, float forceDur = -1)
 	{
 		if (_bars[idx1].IsCurrentlyTweening() || _bars[idx2].IsCurrentlyTweening())
 		{
@@ -232,22 +223,29 @@ public partial class SortingController : Control
 			return;
 		}
 
-		HighlightBars([idx1, idx2], _barSwapColor);
+		float manualDur = UpgradeManager.Instance.GetBarManualSwapDuration();
+		float duration = UpgradeManager.Instance.GetBarSwapDuration();
+		if (forceDur > 0f)
+			duration = forceDur;
+		
+		float colorDuration = duration * 0.05f;
+
+		HighlightBars([idx1, idx2], _barSwapColor, colorDuration);
 
 		float xPos1 = _bars[idx1].GetXPos();
 		float xPos2 = _bars[idx2].GetXPos();
 
-		_bars[idx1].TweenXPos(this, xPos2, manual ? _barManualSwapDuration : _barSwapDuration);
-		_bars[idx2].TweenXPos(this, xPos1, manual ? _barManualSwapDuration : _barSwapDuration);
+		_bars[idx1].TweenXPos(this, xPos2, duration);
+		_bars[idx2].TweenXPos(this, xPos1, duration);
 
         (_bars[idx2], _bars[idx1]) = (_bars[idx1], _bars[idx2]);
 
 		await Task.WhenAll(_bars[idx2].AwaitTween(), _bars[idx1].AwaitTween());
 
-		ResetColors([idx2, idx1]);
+		ResetColors([idx2, idx1], colorDuration);
 		QueueRedraw();
 
-		if (manual && IsSorted())
+		if (duration == manualDur && IsSorted())
 			EmitSignal(SignalName.SortingComplete, _bars.Count);
     }
 
@@ -255,7 +253,7 @@ public partial class SortingController : Control
 	{
 		foreach (Bar bar in _bars)
 		{
-			bar.SetCurrentColor(_barSortedColor);
+			bar.TweenColor(this, _barSortedColor, 0.01f);
 			QueueRedraw();
 
 			await ToSignal(GetTree().CreateTimer(_barSortedDuration), Timer.SignalName.Timeout);

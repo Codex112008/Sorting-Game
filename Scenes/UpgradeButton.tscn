@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cmjtyp5mrbm0p"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_soaij"]
+size = Vector2(40, 40)
+
+[node name="UpgradeButton" type="Button" unique_id=441696322]
+offset_right = 40.0
+offset_bottom = 40.0
+text = "Placeholder Upgrade"
+icon = SubResource("PlaceholderTexture2D_soaij")
