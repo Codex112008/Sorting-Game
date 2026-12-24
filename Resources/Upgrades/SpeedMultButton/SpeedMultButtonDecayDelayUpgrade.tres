@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="UpgradeResource" format=3 uid="uid://doblw20d6vrv8"]
+
+[ext_resource type="Resource" uid="uid://bae3b0i25nclq" path="res://Resources/Stats/SpeedMultButton/SpeedMultButtonDecayDelay.tres" id="1_csx3v"]
+[ext_resource type="Script" uid="uid://bgreolhlp4jhm" path="res://Scripts/UpgradeResource.cs" id="2_bbtvw"]
+[ext_resource type="Resource" uid="uid://r71b0i655dbs" path="res://Resources/Upgrades/SpeedMultButton/SpeedMultButtonDecayDurationUpgrade.tres" id="3_bbtvw"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1mxfv"]
+size = Vector2(40, 40)
+
+[resource]
+script = ExtResource("2_bbtvw")
+_displayName = "Combo Decay Delay"
+_icon = SubResource("PlaceholderTexture2D_1mxfv")
+_modifyingStat = ExtResource("1_csx3v")
+_prerequisites = Dictionary[ExtResource("2_bbtvw"), int]({
+ExtResource("3_bbtvw"): 5
+})
+metadata/_custom_type_script = "uid://bgreolhlp4jhm"

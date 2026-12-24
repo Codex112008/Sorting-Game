@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="StatResource" format=3 uid="uid://xfj7163ugtrm"]
+
+[ext_resource type="Script" uid="uid://d2ite66c8uryr" path="res://Scripts/StatResource.cs" id="1_2opk3"]
+
+[resource]
+script = ExtResource("1_2opk3")
+_displayName = "Max Combo"
+_baseValue = 1.5

@@ -8,5 +8,8 @@ size = Vector2(40, 40)
 [node name="MultButton" type="TextureButton" unique_id=425148407]
 texture_normal = SubResource("PlaceholderTexture2D_hwpr1")
 script = ExtResource("1_ulh5p")
+metadata/_edit_vertical_guides_ = [-148.0]
 
-[node name="DecrementChargeTimer" type="Timer" parent="." unique_id=1088999965]
+[node name="DecayTimer" type="Timer" parent="." unique_id=1088999965]
+one_shot = true
+autostart = true

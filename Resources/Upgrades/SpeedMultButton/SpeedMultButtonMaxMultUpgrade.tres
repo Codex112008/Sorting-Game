@@ -1,9 +1,20 @@
 [gd_resource type="Resource" script_class="UpgradeResource" format=3 uid="uid://6eu4isax5a0i"]
 
 [ext_resource type="Script" uid="uid://bgreolhlp4jhm" path="res://Scripts/UpgradeResource.cs" id="1_gv7r4"]
+[ext_resource type="Resource" uid="uid://xfj7163ugtrm" path="res://Resources/Stats/SpeedMultButton/SpeedMultButtonMaxMultUpgrade.tres" id="1_tpw6e"]
+[ext_resource type="Resource" uid="uid://ddvgd16s3d8lr" path="res://Resources/Upgrades/CompareDurationUpgrade.tres" id="3_44wid"]
+[ext_resource type="Resource" uid="uid://bgv8x76x513di" path="res://Resources/Upgrades/SwapDurationUpgrade.tres" id="4_yakt8"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1mxfv"]
+size = Vector2(40, 40)
 
 [resource]
 script = ExtResource("1_gv7r4")
 _displayName = "Max Combo"
-_toastStr = "testy"
+_icon = SubResource("PlaceholderTexture2D_1mxfv")
+_modifyingStat = ExtResource("1_tpw6e")
+_prerequisites = Dictionary[ExtResource("1_gv7r4"), int]({
+ExtResource("3_44wid"): 3,
+ExtResource("4_yakt8"): 3
+})
 metadata/_custom_type_script = "uid://bgreolhlp4jhm"

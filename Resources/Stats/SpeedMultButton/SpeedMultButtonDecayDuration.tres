@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="StatResource" format=3 uid="uid://vb2fmxbl3jc"]
+
+[ext_resource type="Script" uid="uid://d2ite66c8uryr" path="res://Scripts/StatResource.cs" id="1_2c11g"]
+
+[resource]
+script = ExtResource("1_2c11g")
+_displayName = "Combo Decay Duration"
+_baseValue = 0.25

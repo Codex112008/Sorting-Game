@@ -16,7 +16,7 @@ public partial class SortingController : Control
 			for (int j = 0; j < n - i - 1; j++)
 			{
 				int[] comparands = [j, j + 1];
-				float compareDur = UpgradeManager.Instance.GetBarCompareDuration();
+				float compareDur = UpgradeManager.Instance.CalculateStatValue(Stats.CompareDuration, true);
 
 				HighlightBars(comparands, _barCompareColor, compareDur * 0.05f);
 

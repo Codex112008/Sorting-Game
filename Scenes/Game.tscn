@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://bfu3fawdobfs0" path="res://Scenes/SortingController.tscn" id="1_iukft"]
 [ext_resource type="PackedScene" uid="uid://rmgpkh6ntjya" path="res://Scenes/UpgradeContainer.tscn" id="2_gl6un"]
+[ext_resource type="PackedScene" uid="uid://ci8lhf7ep0qsf" path="res://Scenes/MultButton.tscn" id="2_j5yw3"]
+[ext_resource type="PackedScene" uid="uid://cmjtyp5mrbm0p" path="res://Scenes/UpgradeButton.tscn" id="4_kldst"]
 
 [node name="Game" type="Control" unique_id=267527319]
 layout_mode = 3
@@ -19,16 +21,37 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HSplitContainer" type="HSplitContainer" parent="PanelContainer" unique_id=442871757]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=532413982]
 layout_mode = 2
+
+[node name="MoneyLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=1708325581]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 64
+text = "$000"
+fit_content = true
+autowrap_mode = 0
+
+[node name="HSplitContainer" type="HSplitContainer" parent="PanelContainer/VBoxContainer" unique_id=442871757]
+layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/autohide = 0
 split_offsets = PackedInt32Array(500)
 drag_area_highlight_in_editor = true
 split_offset = 500
 
-[node name="SortingController" parent="PanelContainer/HSplitContainer" unique_id=1779158763 node_paths=PackedStringArray("_upgradeManager") instance=ExtResource("1_iukft")]
+[node name="SortingController" parent="PanelContainer/VBoxContainer/HSplitContainer" unique_id=1779158763 instance=ExtResource("1_iukft")]
 layout_mode = 2
-_upgradeManager = NodePath("../UpgradeContainer")
 
-[node name="UpgradeContainer" parent="PanelContainer/HSplitContainer" unique_id=1842233522 instance=ExtResource("2_gl6un")]
+[node name="Control" type="Control" parent="PanelContainer/VBoxContainer/HSplitContainer" unique_id=102546403]
 layout_mode = 2
+
+[node name="MultButton" parent="PanelContainer/VBoxContainer/HSplitContainer/Control" unique_id=425148407 instance=ExtResource("2_j5yw3")]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="UpgradeContainer" parent="PanelContainer/VBoxContainer/HSplitContainer/Control" unique_id=1842233522 node_paths=PackedStringArray("_moneyLabel", "_comboButton") instance=ExtResource("2_gl6un")]
+layout_mode = 1
+_moneyLabel = NodePath("../../../MoneyLabel")
+_comboButton = NodePath("../MultButton")
+_upgradeButtonScene = ExtResource("4_kldst")

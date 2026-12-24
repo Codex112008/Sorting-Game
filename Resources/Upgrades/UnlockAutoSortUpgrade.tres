@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="UpgradeResource" format=3 uid="uid://cbforsf4ambab"]
+
+[ext_resource type="Script" uid="uid://bgreolhlp4jhm" path="res://Scripts/UpgradeResource.cs" id="2_4gyip"]
+[ext_resource type="Resource" uid="uid://cwyl4dxoa8hay" path="res://Resources/Upgrades/ManualSwapDurationUpgrade.tres" id="2_yoo5p"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_djo0v"]
+size = Vector2(40, 40)
+
+[resource]
+script = ExtResource("2_4gyip")
+_displayName = "Unlock Auto Sort!"
+_icon = SubResource("PlaceholderTexture2D_djo0v")
+_maxLevel = 1
+_prerequisites = Dictionary[ExtResource("2_4gyip"), int]({
+ExtResource("2_yoo5p"): 3
+})
+metadata/_custom_type_script = "uid://bgreolhlp4jhm"

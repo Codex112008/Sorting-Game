@@ -1,9 +1,21 @@
 [gd_resource type="Resource" script_class="UpgradeResource" format=3 uid="uid://bgv8x76x513di"]
 
 [ext_resource type="Script" uid="uid://bgreolhlp4jhm" path="res://Scripts/UpgradeResource.cs" id="1_syd2m"]
+[ext_resource type="Resource" uid="uid://bbt4g8rr3r8cv" path="res://Resources/Stats/SwapDuration.tres" id="1_ufiep"]
+[ext_resource type="Resource" uid="uid://cbforsf4ambab" path="res://Resources/Upgrades/UnlockAutoSortUpgrade.tres" id="4_of8as"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1mxfv"]
+size = Vector2(40, 40)
 
 [resource]
 script = ExtResource("1_syd2m")
 _displayName = "Swap Duration"
-_toastStr = "testy"
+_icon = SubResource("PlaceholderTexture2D_1mxfv")
+_modifyingStat = ExtResource("1_ufiep")
+_upgradePerLevel = 1.5
+_costPerPurchase = 2.0
+_baseCost = 1.1
+_prerequisites = Dictionary[ExtResource("1_syd2m"), int]({
+ExtResource("4_of8as"): 1
+})
 metadata/_custom_type_script = "uid://bgreolhlp4jhm"

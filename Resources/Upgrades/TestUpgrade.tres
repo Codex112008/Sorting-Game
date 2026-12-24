@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="UpgradeResource" format=3 uid="uid://cihhyf8m6t8j"]
-
-[ext_resource type="Script" uid="uid://bgreolhlp4jhm" path="res://Scripts/UpgradeResource.cs" id="1_eddpk"]
-
-[resource]
-script = ExtResource("1_eddpk")
-_displayName = "Test"
-_toastStr = "testy"
-metadata/_custom_type_script = "uid://bgreolhlp4jhm"

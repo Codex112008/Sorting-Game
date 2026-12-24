@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="StatResource" format=3 uid="uid://bae3b0i25nclq"]
+
+[ext_resource type="Script" uid="uid://d2ite66c8uryr" path="res://Scripts/StatResource.cs" id="1_7fw4r"]
+
+[resource]
+script = ExtResource("1_7fw4r")
+_displayName = "Combo Decay Delay"

@@ -59,7 +59,7 @@ public partial class SortingController : Control
 				return false;
 		}
 	}
-
+	
 	[Signal] public delegate void SortingCompleteEventHandler(int length);
 
 	[Export] private Color _barDefaultColor = Colors.White;
@@ -110,10 +110,6 @@ public partial class SortingController : Control
 				ResetColor(_lastHoveredIdx, 0.1f);
 			}
 		}
-
-
-		if (Input.IsActionJustPressed("ui_accept"))
-			BubbleSort();
 	}
 
     public override async void _GuiInput(InputEvent @event)
@@ -131,7 +127,7 @@ public partial class SortingController : Control
 				if (_selectedIdxs.Count == 2)
 				{
 					_autoActive = true;
-					await SwapBars(_selectedIdxs[0], _selectedIdxs[1], UpgradeManager.Instance.GetBarManualSwapDuration());
+					await SwapBars(_selectedIdxs[0], _selectedIdxs[1], UpgradeManager.Instance.CalculateStatValue(Stats.ManualSwapDuration));
 					_selectedIdxs.Clear();
 					_autoActive = false;
 				}
@@ -176,6 +172,9 @@ public partial class SortingController : Control
 		QueueRedraw();
 
 		ShuffleBars();
+
+		if (UpgradeManager.Instance.CanAutoSort())
+			BubbleSort();
 	}
 
 	private int GetHoveredBarIndex()
@@ -223,8 +222,8 @@ public partial class SortingController : Control
 			return;
 		}
 
-		float manualDur = UpgradeManager.Instance.GetBarManualSwapDuration();
-		float duration = UpgradeManager.Instance.GetBarSwapDuration();
+		float manualDur = UpgradeManager.Instance.CalculateStatValue(Stats.ManualSwapDuration);
+		float duration = UpgradeManager.Instance.CalculateStatValue(Stats.SwapDuration, true);
 		if (forceDur > 0f)
 			duration = forceDur;
 		
@@ -263,6 +262,8 @@ public partial class SortingController : Control
 
 		_autoActive = false;
 		InitBars(_bars.Count + 1);
+
+		UpgradeManager.Instance.AddMoney((int)UpgradeManager.Instance.CalculateStatValue(Stats.MoneyOnSort));
 
 		QueueRedraw();
 	}

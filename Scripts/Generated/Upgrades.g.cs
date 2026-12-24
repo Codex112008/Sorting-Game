@@ -5,10 +5,10 @@ public static class Upgrades
 {
     public static UpgradeResource CompareDurationUpgrade => GD.Load<UpgradeResource>("res://Resources/Upgrades/CompareDurationUpgrade.tres");
     public static UpgradeResource ManualSwapDurationUpgrade => GD.Load<UpgradeResource>("res://Resources/Upgrades/ManualSwapDurationUpgrade.tres");
-    public static UpgradeResource SpeedMultButtonDecayAmountUpgrade => GD.Load<UpgradeResource>("res://Resources/Upgrades/SpeedMultButton/SpeedMultButtonDecayAmountUpgrade.tres");
-    public static UpgradeResource SpeedMultButtonDecayTimeUpgrade => GD.Load<UpgradeResource>("res://Resources/Upgrades/SpeedMultButton/SpeedMultButtonDecayTimeUpgrade.tres");
+    public static UpgradeResource SpeedMultButtonDecayDelayUpgrade => GD.Load<UpgradeResource>("res://Resources/Upgrades/SpeedMultButton/SpeedMultButtonDecayDelayUpgrade.tres");
+    public static UpgradeResource SpeedMultButtonDecayDurationUpgrade => GD.Load<UpgradeResource>("res://Resources/Upgrades/SpeedMultButton/SpeedMultButtonDecayDurationUpgrade.tres");
     public static UpgradeResource SpeedMultButtonMaxMultUpgrade => GD.Load<UpgradeResource>("res://Resources/Upgrades/SpeedMultButton/SpeedMultButtonMaxMultUpgrade.tres");
     public static UpgradeResource SpeedMultButtonMultPerPressUpgrade => GD.Load<UpgradeResource>("res://Resources/Upgrades/SpeedMultButton/SpeedMultButtonMultPerPressUpgrade.tres");
     public static UpgradeResource SwapDurationUpgrade => GD.Load<UpgradeResource>("res://Resources/Upgrades/SwapDurationUpgrade.tres");
-    public static UpgradeResource TestUpgrade => GD.Load<UpgradeResource>("res://Resources/Upgrades/TestUpgrade.tres");
+    public static UpgradeResource UnlockAutoSortUpgrade => GD.Load<UpgradeResource>("res://Resources/Upgrades/UnlockAutoSortUpgrade.tres");
 }

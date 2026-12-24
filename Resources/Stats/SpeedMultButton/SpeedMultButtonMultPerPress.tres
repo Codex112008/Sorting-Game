@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="StatResource" format=3 uid="uid://c2wulopmhv5n1"]
+
+[ext_resource type="Script" uid="uid://d2ite66c8uryr" path="res://Scripts/StatResource.cs" id="1_8jk3c"]
+
+[resource]
+script = ExtResource("1_8jk3c")
+_displayName = "Combo Per Click"
+_baseValue = 0.05

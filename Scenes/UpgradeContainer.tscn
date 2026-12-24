@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://rmgpkh6ntjya"]
 
-[ext_resource type="Script" uid="uid://d2docne1twuri" path="res://Scripts/UpgradeManager.cs" id="1_oky3a"]
+[ext_resource type="Script" uid="uid://d2docne1twuri" path="res://Scripts/UpgradeManager/UpgradeManager.cs" id="1_oky3a"]
 
-[node name="UpgradeContainer" type="MarginContainer" unique_id=1842233522]
+[node name="UpgradeContainer" type="MarginContainer" unique_id=1842233522 node_paths=PackedStringArray("_upgradeButtonContainer")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_oky3a")
+_upgradeButtonContainer = NodePath("VBoxContainer")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=953333118]
 layout_mode = 2
+mouse_filter = 2

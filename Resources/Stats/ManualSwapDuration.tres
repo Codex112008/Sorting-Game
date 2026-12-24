@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="StatResource" format=3 uid="uid://bwgpcttc57gen"]
+
+[ext_resource type="Script" uid="uid://d2ite66c8uryr" path="res://Scripts/StatResource.cs" id="1_vw5jg"]
+
+[resource]
+script = ExtResource("1_vw5jg")
+_displayName = "Manual Swap Duration"
+_baseValue = 4.0
+_inverse = true
