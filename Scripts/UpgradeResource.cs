@@ -52,9 +52,9 @@ public partial class UpgradeResource : Resource
     {
         return _upgradeType switch
         {
-            UpgradeType.Additive => Mathf.CeilToInt(_modifyingStat.IsInverse() ? _baseCost - (currTimesBought * _costPerPurchase) : _baseCost + (currTimesBought * _costPerPurchase)),
-            UpgradeType.Multiplicative => Mathf.CeilToInt(_modifyingStat.IsInverse() ? _baseCost / ((currTimesBought + 1f) * _costPerPurchase) : _baseCost * currTimesBought * _costPerPurchase),
-            UpgradeType.Exponential => Mathf.CeilToInt(_modifyingStat.IsInverse() ? _baseCost / Mathf.Pow(_costPerPurchase, currTimesBought) : _baseCost * Mathf.Pow(_costPerPurchase, currTimesBought)),
+            UpgradeType.Additive => Mathf.CeilToInt(_baseCost + (currTimesBought * _costPerPurchase)),
+            UpgradeType.Multiplicative => Mathf.CeilToInt(_baseCost * (currTimesBought + 1) * _costPerPurchase),
+            UpgradeType.Exponential => Mathf.CeilToInt(_baseCost * Mathf.Pow(_costPerPurchase, currTimesBought)),
             _ => -1, // Something went VERY wrong
         };
     }

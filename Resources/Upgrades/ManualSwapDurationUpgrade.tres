@@ -11,6 +11,7 @@ script = ExtResource("1_072nq")
 _displayName = "Manual Swap Duration"
 _icon = SubResource("PlaceholderTexture2D_1mxfv")
 _modifyingStat = ExtResource("1_f3qw6")
+_upgradeType = 0
 _costScalingType = 0
 _maxLevel = 3
 _costPerPurchase = 0.5

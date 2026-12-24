@@ -60,6 +60,9 @@ public partial class UpgradeManager : Container
 
 	public float CalculateStatValue(StatResource stat, bool applyCombo = false)
 	{
+		if (stat == null)
+			return -1;
+
 		float statVal = stat.GetBaseVal();
 		foreach ((UpgradeResource upgrade, int[] level) in _upgrades)
 		{

@@ -1,5 +1,6 @@
 using Godot;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 public partial class SortingController : Control
@@ -77,6 +78,7 @@ public partial class SortingController : Control
 	private bool _autoActive = false;
 	private int _lastHoveredIdx;
 	private List<int> _selectedIdxs = [];
+	private HashSet<int> _busyBars = [];
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -91,35 +93,35 @@ public partial class SortingController : Control
 	{
 		QueueRedraw();
 		
-		if (!_autoActive)
+		if (GetHoveredBarIndex() is int idx && idx != -1)
 		{
-			if (GetHoveredBarIndex() is int idx && idx != -1)
+			if (_lastHoveredIdx != idx)
 			{
-				if (_lastHoveredIdx != idx)
-				{
-					if (!_selectedIdxs.Contains(_lastHoveredIdx))
-						ResetColor(_lastHoveredIdx, 0.1f);
-					_lastHoveredIdx = idx;
-				}
+				if (!_selectedIdxs.Contains(_lastHoveredIdx) && !_busyBars.Contains(_lastHoveredIdx))
+					ResetColor(_lastHoveredIdx, 0.1f);
+				_lastHoveredIdx = idx;
+			}
 
-				if (!_selectedIdxs.Contains(_lastHoveredIdx))
-					HighlightBar(idx, _barCompareColor, 0.1f);
-			}
-			else if (!new Rect2(Vector2.Zero, Size).HasPoint(GetLocalMousePosition()))
-			{
-				ResetColor(_lastHoveredIdx, 0.1f);
-			}
+			if (!_selectedIdxs.Contains(_lastHoveredIdx) && !_busyBars.Contains(_lastHoveredIdx))
+				HighlightBar(_lastHoveredIdx, _barCompareColor, 0.1f);
+		}
+		else if (!new Rect2(Vector2.Zero, Size).HasPoint(GetLocalMousePosition()) && !_busyBars.Contains(_lastHoveredIdx))
+		{
+			ResetColor(_lastHoveredIdx, 0.1f);
+		}
+
+		if (_busyBars.Count > 0)
+		{
+			foreach (int baridx in _busyBars)
+				_selectedIdxs.Remove(baridx);
 		}
 	}
 
     public override async void _GuiInput(InputEvent @event)
-    {
-        if (_autoActive)
-			return;
-		
+    {		
 		if (@event is InputEventMouseButton mouseButtonEvent && mouseButtonEvent.IsPressed() && _lastHoveredIdx != -1)
 		{
-			if (mouseButtonEvent.ButtonIndex == MouseButton.Left && !_selectedIdxs.Contains(_lastHoveredIdx))
+			if (mouseButtonEvent.ButtonIndex == MouseButton.Left && !_selectedIdxs.Contains(_lastHoveredIdx) && !_busyBars.Contains(_lastHoveredIdx))
 			{
 				_selectedIdxs.Add(_lastHoveredIdx);
 				HighlightBar(_lastHoveredIdx, _barSwapColor, 0.01f);
@@ -172,9 +174,6 @@ public partial class SortingController : Control
 		QueueRedraw();
 
 		ShuffleBars();
-
-		if (UpgradeManager.Instance.CanAutoSort())
-			BubbleSort();
 	}
 
 	private int GetHoveredBarIndex()
@@ -279,5 +278,23 @@ public partial class SortingController : Control
 			prevHeight = currHeight;
 		}
 		return true;
+	}
+
+	private void ReserveBars(int[] idxs)
+	{
+		if (idxs.Any(_busyBars.Contains))
+			return;
+		
+		foreach (int idx in idxs)
+			_busyBars.Add(idx);
+	}
+
+	private void UnreserveBars(int[] idxs)
+	{
+		if (!idxs.Any(_busyBars.Contains))
+			return;
+		
+		foreach (int idx in idxs)
+			_busyBars.Remove(idx);
 	}
 }
