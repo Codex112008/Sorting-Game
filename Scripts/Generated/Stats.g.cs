@@ -6,6 +6,7 @@ public static class Stats
     public static StatResource CompareDuration => GD.Load<StatResource>("res://Resources/Stats/CompareDuration.tres");
     public static StatResource ManualSwapDuration => GD.Load<StatResource>("res://Resources/Stats/ManualSwapDuration.tres");
     public static StatResource MoneyOnSort => GD.Load<StatResource>("res://Resources/Stats/Economy/MoneyOnSort.tres");
+    public static StatResource SortCompleteCheckerDuration => GD.Load<StatResource>("res://Resources/Stats/SortCompleteCheckerDuration.tres");
     public static StatResource SpeedMultButtonDecayDelay => GD.Load<StatResource>("res://Resources/Stats/SpeedMultButton/SpeedMultButtonDecayDelay.tres");
     public static StatResource SpeedMultButtonDecayDuration => GD.Load<StatResource>("res://Resources/Stats/SpeedMultButton/SpeedMultButtonDecayDuration.tres");
     public static StatResource SpeedMultButtonMaxMultUpgrade => GD.Load<StatResource>("res://Resources/Stats/SpeedMultButton/SpeedMultButtonMaxMultUpgrade.tres");

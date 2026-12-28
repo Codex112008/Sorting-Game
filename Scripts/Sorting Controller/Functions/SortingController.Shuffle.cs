@@ -14,12 +14,8 @@ public partial class SortingController : Control
 			for (int i = _bars.Count - 1; i > 0; i--)
 			{
 				int j = _rand.RandiRange(0, i);
-
-				ReserveBars([i, j]);
-
+				
 				await SwapBars(i, j, _swapDuration);
-
-				UnreserveBars([i, j]);
 			}
 		}
 		_autoActive = false;

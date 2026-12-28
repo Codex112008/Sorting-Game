@@ -39,10 +39,13 @@ public partial class UpgradeResource : Resource
 
     public float CalculateStatValue(float inputStatVal, int level)
     {
-        return _upgradeType switch
+        if (level == 0)
+            return inputStatVal;
+
+        return _upgradeType switch // Multiplicative is broken fix later
         {
             UpgradeType.Additive => _modifyingStat.IsInverse() ? inputStatVal - (level * _upgradePerLevel) : inputStatVal + (level * _upgradePerLevel),
-            UpgradeType.Multiplicative => _modifyingStat.IsInverse() ? inputStatVal / ((level + 1f) * _upgradePerLevel) : inputStatVal * (level * _upgradePerLevel),
+            UpgradeType.Multiplicative => _modifyingStat.IsInverse() ? inputStatVal / (level * _upgradePerLevel) : inputStatVal * (level * _upgradePerLevel),
             UpgradeType.Exponential => _modifyingStat.IsInverse() ? inputStatVal / Mathf.Pow(_upgradePerLevel, level) : inputStatVal * Mathf.Pow(_upgradePerLevel, level),
             _ => inputStatVal,
         };
@@ -50,10 +53,13 @@ public partial class UpgradeResource : Resource
 
     public int CalculateUpgradeCost(int currTimesBought)
     {
+        if (currTimesBought == 0)
+            return Mathf.CeilToInt(_baseCost);
+
         return _upgradeType switch
         {
             UpgradeType.Additive => Mathf.CeilToInt(_baseCost + (currTimesBought * _costPerPurchase)),
-            UpgradeType.Multiplicative => Mathf.CeilToInt(_baseCost * (currTimesBought + 1) * _costPerPurchase),
+            UpgradeType.Multiplicative => Mathf.CeilToInt(_baseCost * currTimesBought * _costPerPurchase),
             UpgradeType.Exponential => Mathf.CeilToInt(_baseCost * Mathf.Pow(_costPerPurchase, currTimesBought)),
             _ => -1, // Something went VERY wrong
         };

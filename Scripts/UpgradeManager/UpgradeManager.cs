@@ -19,7 +19,7 @@ public partial class UpgradeManager : Container
 	private float _displayMoneySmoothSpeedMult = 1f;
 	private int _currentMoney = 0;
 	private readonly Dictionary<UpgradeResource, int[]> _upgrades = []; // int[] => [0]: effective level, [1]: times bought
-	private readonly Dictionary<UpgradeResource, Button> _upgradeButtons = [];
+	private readonly Dictionary<UpgradeResource, UpgradeButton> _upgradeButtons = [];
 	private Tween _tween = null;
 	private bool _unlockedAutoSort = false;
 
@@ -35,7 +35,7 @@ public partial class UpgradeManager : Container
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
     {
-        _currentMoney = 0;
+        _currentMoney = 100;
 		_displayMoney = _currentMoney;
 
 		foreach (UpgradeResource upgrade in _upgrades.Keys)
@@ -90,22 +90,14 @@ public partial class UpgradeManager : Container
 		_upgrades[upgrade][0]++;
 		_upgrades[upgrade][1]++;
 
-		CheckMaxedUpgrades();
+		CheckUpgradeUnlocks();
 
 		if (upgrade.IsMaxLevel(_upgrades[upgrade][1]))
-			_upgradeButtons[upgrade].Disabled = true;
+			_upgradeButtons[upgrade].DisableButton();
+
 		_upgradeButtons[upgrade].Text = upgrade.GetDisplayName() + " - $" + upgrade.CalculateUpgradeCost(GetUpgradeTimesBought(upgrade)) + " (" + CalculateStatValue(upgrade.GetModifyingStat()) + ")";
 
 		EmitSignal(SignalName.UpgradeBought, upgrade);
-
-		foreach (UpgradeResource upgradeResource in _upgrades.Keys)
-		{
-			if (_upgradeButtons.ContainsKey(upgradeResource))
-				continue;
-			
-			if (upgradeResource.ArePrerequisitesSatisfied())
-				CreateUpgradeButton(upgradeResource);
-		}
 	}
 
 	public int GetUpgradeTimesBought(UpgradeResource upgrade)
@@ -140,7 +132,7 @@ public partial class UpgradeManager : Container
 			}
 		}
 
-		Button upgradeButton = _upgradeButtonScene.Instantiate<Button>();
+		UpgradeButton upgradeButton = _upgradeButtonScene.Instantiate<UpgradeButton>();
 		upgradeButton.Icon = upgrade.GetIcon();
 		upgradeButton.Text = upgrade.GetDisplayName() + " - $" + upgrade.CalculateUpgradeCost(GetUpgradeTimesBought(upgrade)) + " (" + CalculateStatValue(upgrade.GetModifyingStat()) + ")";
 		upgradeButton.Pressed += () => BuyUpgrade(upgrade);
@@ -149,12 +141,18 @@ public partial class UpgradeManager : Container
 		_upgradeButtons.TryAdd(upgrade, upgradeButton);
 	}
 
-	private void CheckMaxedUpgrades()
+	private void CheckUpgradeUnlocks()
 	{
-		foreach (UpgradeResource upgrade in _upgrades.Keys.Where(upgrade => upgrade.IsMaxLevel(_upgrades[upgrade][1])))
+		foreach (UpgradeResource upgrade in _upgrades.Keys)
 		{
-			if (upgrade.GetDisplayName() == Upgrades.UnlockAutoSortUpgrade.GetDisplayName())
+			if (upgrade == Upgrades.UnlockAutoSortUpgrade)
+			{
 				_unlockedAutoSort = true;
+				_comboButton.Visible = true;
+			}
+			
+			if (!_upgradeButtons.ContainsKey(upgrade) && upgrade.ArePrerequisitesSatisfied())
+				CreateUpgradeButton(upgrade);
 		}
 	}
 }

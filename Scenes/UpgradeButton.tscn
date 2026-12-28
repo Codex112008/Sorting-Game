@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cmjtyp5mrbm0p"]
 
+[ext_resource type="Script" uid="uid://bs1iheh7p32l6" path="res://Scripts/UpgradeButton.cs" id="1_t6ejy"]
+
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_soaij"]
 size = Vector2(40, 40)
 
@@ -8,3 +10,5 @@ offset_right = 40.0
 offset_bottom = 40.0
 text = "Placeholder Upgrade"
 icon = SubResource("PlaceholderTexture2D_soaij")
+script = ExtResource("1_t6ejy")
+_transitionDur = 0.15

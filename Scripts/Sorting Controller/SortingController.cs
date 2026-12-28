@@ -67,7 +67,6 @@ public partial class SortingController : Control
 	[Export] private Color _barCompareColor = Colors.Green;
 	[Export] private Color _barSwapColor = Colors.Red;
 	[Export] private Color _barSortedColor = Colors.Green;
-	[Export] private float _barSortedDuration = 0.03f;
 	[Export] private float _shuffleDuration = 0.1f;
 	[Export] private int _initialBarCount = 3;
 	[Export] private float _maxSeparator = 4f;
@@ -221,6 +220,8 @@ public partial class SortingController : Control
 			return;
 		}
 
+		int[] idxs = [idx1, idx2];
+
 		float manualDur = UpgradeManager.Instance.CalculateStatValue(Stats.ManualSwapDuration);
 		float duration = UpgradeManager.Instance.CalculateStatValue(Stats.SwapDuration, true);
 		if (forceDur > 0f)
@@ -228,7 +229,8 @@ public partial class SortingController : Control
 		
 		float colorDuration = duration * 0.05f;
 
-		HighlightBars([idx1, idx2], _barSwapColor, colorDuration);
+		ReserveBars(idxs);
+		HighlightBars(idxs, _barSwapColor, colorDuration);
 
 		float xPos1 = _bars[idx1].GetXPos();
 		float xPos2 = _bars[idx2].GetXPos();
@@ -240,8 +242,9 @@ public partial class SortingController : Control
 
 		await Task.WhenAll(_bars[idx2].AwaitTween(), _bars[idx1].AwaitTween());
 
-		ResetColors([idx2, idx1], colorDuration);
+		ResetColors(idxs, colorDuration);
 		QueueRedraw();
+		UnreserveBars(idxs);
 
 		if (duration == manualDur && IsSorted())
 			EmitSignal(SignalName.SortingComplete, _bars.Count);
@@ -249,15 +252,21 @@ public partial class SortingController : Control
 
 	private async void OnSortComplete(int length)
 	{
+		_autoActive = true;
+
+		int[] allBarsIdx = [.. Enumerable.Range(0, _bars.Count)];
+		ReserveBars(allBarsIdx);
 		foreach (Bar bar in _bars)
 		{
 			bar.TweenColor(this, _barSortedColor, 0.01f);
 			QueueRedraw();
 
-			await ToSignal(GetTree().CreateTimer(_barSortedDuration), Timer.SignalName.Timeout);
+			await ToSignal(GetTree().CreateTimer(UpgradeManager.Instance.CalculateStatValue(Stats.SortCompleteCheckerDuration)), Timer.SignalName.Timeout);
 		}
 
-		await ToSignal(GetTree().CreateTimer(_barSortedDuration), Timer.SignalName.Timeout);
+		await ToSignal(GetTree().CreateTimer(UpgradeManager.Instance.CalculateStatValue(Stats.SortCompleteCheckerDuration)), Timer.SignalName.Timeout);
+
+		UnreserveBars(allBarsIdx);
 
 		_autoActive = false;
 		InitBars(_bars.Count + 1);

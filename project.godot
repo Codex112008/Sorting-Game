@@ -32,6 +32,10 @@ folder_colors={
 "res://Scripts/": "blue"
 }
 
+[gui]
+
+theme/custom="uid://c5wbqd0d501gd"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

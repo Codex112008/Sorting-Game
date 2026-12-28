@@ -18,8 +18,6 @@ public partial class SortingController : Control
 				int[] comparands = [j, j + 1];
 				float compareDur = UpgradeManager.Instance.CalculateStatValue(Stats.CompareDuration, true);
 
-				ReserveBars(comparands);
-
 				HighlightBars(comparands, _barCompareColor, compareDur * 0.05f);
 
 				await ToSignal(GetTree().CreateTimer(compareDur), Timer.SignalName.Timeout);
@@ -31,8 +29,6 @@ public partial class SortingController : Control
 				}
 				else
 					ResetColors(comparands, compareDur * 0.05f);
-
-				UnreserveBars(comparands);
 			}
 			
 			if (swapped == false)

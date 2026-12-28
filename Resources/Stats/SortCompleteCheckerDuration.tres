@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="StatResource" format=3 uid="uid://xr5u8p0wyory"]
+
+[ext_resource type="Script" uid="uid://d2ite66c8uryr" path="res://Scripts/StatResource.cs" id="1_n7rli"]
+
+[resource]
+script = ExtResource("1_n7rli")
+_displayName = "Checker Duration"
+_baseValue = 0.5
+_inverse = true

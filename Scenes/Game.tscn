@@ -44,15 +44,20 @@ layout_mode = 2
 _initialBarCount = 2
 
 [node name="Control" type="Control" parent="PanelContainer/VBoxContainer/HSplitContainer" unique_id=102546403]
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 
 [node name="MultButton" parent="PanelContainer/VBoxContainer/HSplitContainer/Control" unique_id=425148407 instance=ExtResource("2_j5yw3")]
+visible = false
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 19.0
+offset_top = -75.0
+offset_right = 59.0
+offset_bottom = -35.0
 
 [node name="UpgradeContainer" parent="PanelContainer/VBoxContainer/HSplitContainer/Control" unique_id=1842233522 node_paths=PackedStringArray("_moneyLabel", "_comboButton") instance=ExtResource("2_gl6un")]
 layout_mode = 1
+theme_override_constants/margin_left = 30
 _moneyLabel = NodePath("../../../MoneyLabel")
 _comboButton = NodePath("../MultButton")
 _upgradeButtonScene = ExtResource("4_kldst")
