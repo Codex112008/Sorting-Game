@@ -95,7 +95,7 @@ public partial class UpgradeManager : Container
 		if (upgrade.IsMaxLevel(_upgrades[upgrade][1]))
 			_upgradeButtons[upgrade].DisableButton();
 
-		_upgradeButtons[upgrade].Text = upgrade.GetDisplayName() + " - $" + upgrade.CalculateUpgradeCost(GetUpgradeTimesBought(upgrade)) + " (" + CalculateStatValue(upgrade.GetModifyingStat()) + ")";
+		_upgradeButtons[upgrade].Button.Text = upgrade.GetDisplayName() + " - $" + upgrade.CalculateUpgradeCost(GetUpgradeTimesBought(upgrade)) + " (" + CalculateStatValue(upgrade.GetModifyingStat()) + ")";
 
 		EmitSignal(SignalName.UpgradeBought, upgrade);
 	}
@@ -103,6 +103,11 @@ public partial class UpgradeManager : Container
 	public int GetUpgradeTimesBought(UpgradeResource upgrade)
 	{
 		return _upgrades[upgrade][1];
+	}
+
+	public UpgradeButton[] GetUpgradeButtons()
+	{
+		return [.. _upgradeButtons.Values];
 	}
 
 	public void AddMoney(int amount)
@@ -132,13 +137,16 @@ public partial class UpgradeManager : Container
 			}
 		}
 
-		UpgradeButton upgradeButton = _upgradeButtonScene.Instantiate<UpgradeButton>();
-		upgradeButton.Icon = upgrade.GetIcon();
-		upgradeButton.Text = upgrade.GetDisplayName() + " - $" + upgrade.CalculateUpgradeCost(GetUpgradeTimesBought(upgrade)) + " (" + CalculateStatValue(upgrade.GetModifyingStat()) + ")";
-		upgradeButton.Pressed += () => BuyUpgrade(upgrade);
-		_upgradeButtonContainer.AddChild(upgradeButton);
+		UpgradeButton upgradeButtonPlaceholder = _upgradeButtonScene.Instantiate<UpgradeButton>();
+		upgradeButtonPlaceholder.Button = upgradeButtonPlaceholder.GetChild<Button>(0);
+		upgradeButtonPlaceholder.Button.Icon = upgrade.GetIcon();
+		upgradeButtonPlaceholder.Button.Text = upgrade.GetDisplayName() + " - $" + upgrade.CalculateUpgradeCost(GetUpgradeTimesBought(upgrade)) + " (" + CalculateStatValue(upgrade.GetModifyingStat()) + ")";
+		upgradeButtonPlaceholder.Button.Pressed += () => BuyUpgrade(upgrade);
+		_upgradeButtonContainer.AddChild(upgradeButtonPlaceholder);
 
-		_upgradeButtons.TryAdd(upgrade, upgradeButton);
+		_upgradeButtons.TryAdd(upgrade, upgradeButtonPlaceholder);
+
+		upgradeButtonPlaceholder.CallDeferred(UpgradeButton.MethodName.SyncButtonY);
 	}
 
 	private void CheckUpgradeUnlocks()

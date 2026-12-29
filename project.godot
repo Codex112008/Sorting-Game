@@ -35,6 +35,7 @@ folder_colors={
 [gui]
 
 theme/custom="uid://c5wbqd0d501gd"
+theme/custom_font="uid://iltk70viccgd"
 
 [physics]
 

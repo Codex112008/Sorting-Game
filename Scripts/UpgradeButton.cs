@@ -1,38 +1,76 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using static Godot.BaseButton;
 
-public partial class UpgradeButton : Button
+public partial class UpgradeButton : Control
 {
 	[Export] private float _transitionDur = 0.2f;
+
+	public Button Button;
 
 	private StyleBoxFlat _tweenStylebox;
 	private Dictionary<DrawMode, StyleBoxFlat> _styleBoxes = [];
 	private Tween _tween;
+	private Tween _syncTween;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		_tweenStylebox = GetThemeStylebox("normal").Duplicate() as StyleBoxFlat;
+		CustomMinimumSize = new(0, Button.Size.Y);
+		Button.Size = Size;
 
-		_styleBoxes[DrawMode.Normal] = GetThemeStylebox("normal").Duplicate() as StyleBoxFlat;
-		_styleBoxes[DrawMode.Hover] = GetThemeStylebox("hover").Duplicate() as StyleBoxFlat;
-		_styleBoxes[DrawMode.Pressed] = GetThemeStylebox("pressed").Duplicate() as StyleBoxFlat;
-		_styleBoxes[DrawMode.Disabled] = GetThemeStylebox("disabled").Duplicate() as StyleBoxFlat;
+		GetChild(0).CallDeferred(Node.MethodName.Reparent, GetTree().Root);
+
+		_tweenStylebox = Button.GetThemeStylebox("normal").Duplicate() as StyleBoxFlat;
+
+		_styleBoxes[DrawMode.Normal] = Button.GetThemeStylebox("normal").Duplicate() as StyleBoxFlat;
+		_styleBoxes[DrawMode.Hover] = Button.GetThemeStylebox("hover").Duplicate() as StyleBoxFlat;
+		_styleBoxes[DrawMode.Pressed] = Button.GetThemeStylebox("pressed").Duplicate() as StyleBoxFlat;
+		_styleBoxes[DrawMode.Disabled] = Button.GetThemeStylebox("disabled").Duplicate() as StyleBoxFlat;
 
 		foreach (string stateName in new string[]{"normal", "hover", "pressed", "disabled"})
-			AddThemeStyleboxOverride(stateName, _tweenStylebox);
+			Button.AddThemeStyleboxOverride(stateName, _tweenStylebox);
 
-		MouseEntered += OnMouseEntered;
-		MouseExited += OnMouseExited;
-		ButtonDown += OnButtonDown;
-		ButtonUp += OnButtonUp;
+		Button.MouseEntered += OnMouseEntered;
+		Button.MouseExited += OnMouseExited;
+		Button.ButtonDown += OnButtonDown;
+		Button.ButtonUp += OnButtonUp;
+		Resized += OnResized;
 	}
 
 	public void DisableButton()
 	{
 		UpdateStyleBox(DrawMode.Disabled);
-		Disabled = true;
+		Button.Disabled = true;
+
+		// Play some animation??
+
+		Reparent(GetTree().Root);
+		foreach (UpgradeButton button in UpgradeManager.Instance.GetUpgradeButtons())
+		{
+			if (button == this)
+				continue;
+			button.SyncButtonY();
+		}
+
+		Button.Visible = false;
+		Visible = false;
+	}
+
+	public void SyncButtonY()
+	{
+		if (_syncTween != null && _syncTween.IsValid())
+			_syncTween.Kill();
+
+		_syncTween = CreateTween().SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+		_syncTween.TweenProperty(Button, "global_position:y", GlobalPosition.Y, 0.1f);
+	}
+
+	private void OnResized()
+	{
+		Button.Size = Size;
+		Button.GlobalPosition = new(GlobalPosition.X, Button.GlobalPosition.Y);
 	}
 
 	private void OnMouseEntered()
@@ -57,7 +95,7 @@ public partial class UpgradeButton : Button
 
 	private void UpdateStyleBox(DrawMode state)
 	{
-		if (Disabled)
+		if (Button.Disabled)
 			return;
 
 		if (_tween != null && _tween.IsValid())

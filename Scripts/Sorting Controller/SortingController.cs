@@ -261,10 +261,10 @@ public partial class SortingController : Control
 			bar.TweenColor(this, _barSortedColor, 0.01f);
 			QueueRedraw();
 
-			await ToSignal(GetTree().CreateTimer(UpgradeManager.Instance.CalculateStatValue(Stats.SortCompleteCheckerDuration)), Timer.SignalName.Timeout);
+			await ToSignal(GetTree().CreateTimer(UpgradeManager.Instance.CalculateStatValue(Stats.SortCompleteCheckerDuration, true)), Timer.SignalName.Timeout);
 		}
 
-		await ToSignal(GetTree().CreateTimer(UpgradeManager.Instance.CalculateStatValue(Stats.SortCompleteCheckerDuration)), Timer.SignalName.Timeout);
+		await ToSignal(GetTree().CreateTimer(UpgradeManager.Instance.CalculateStatValue(Stats.SortCompleteCheckerDuration, true)), Timer.SignalName.Timeout);
 
 		UnreserveBars(allBarsIdx);
 
